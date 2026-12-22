@@ -6,131 +6,44 @@
 <title>sweden-mesh: MeshCore projects</title>
 <meta name="description" content="Firmware, apps, websites and tools for MeshCore LoRa mesh networks, from the sweden-mesh and the-louie accounts on GitHub.">
 <meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&amp;family=Public+Sans:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>sweden-mesh</h1>
-  <p>Firmware, apps, websites and tools for <a href="https://github.com/meshcore-dev/MeshCore">MeshCore</a>, the LoRa mesh. Most of it started in Jönköping and is used across Sweden, but none of it is tied to one region. Everything here is open source on GitHub, under the accounts <a href="https://github.com/sweden-mesh">sweden-mesh</a> and <a href="https://github.com/the-louie">the-louie</a>. None of it is part of the official MeshCore project.</p>
+<header class="top">
+<div class="intro"><h1>sweden-mesh</h1>
+<p>Firmware, apps, websites and tools for <a href="https://github.com/meshcore-dev/MeshCore">MeshCore</a>, the LoRa mesh. Started in Jönköping, used across Sweden, tied to no region. Open source, under <a href="https://github.com/sweden-mesh">sweden-mesh</a> and <a href="https://github.com/the-louie">the-louie</a> on GitHub. Not part of the official MeshCore project.</p></div>
+<nav aria-label="What do you want to do?" class="doors"><a class="door d0" href="#owners"><span class="ask">I run a repeater</span><span class="count">5 projects</span></a><a class="door d1" href="#remote"><span class="ask">I want to run my repeaters from home</span><span class="count">5 projects</span></a><a class="door d2" href="#apps"><span class="ask">I want to chat</span><span class="count">2 projects</span></a><a class="door d3" href="#sites"><span class="ask">I want the Swedish guides</span><span class="count">2 projects</span></a><a class="door d4" href="#dev"><span class="ask">I build things</span><span class="count">2 projects</span></a></nav>
 </header>
-
 <main>
-<section id="repeaters">
-  <h2>For repeater owners</h2>
-
-  <h3>Firmware</h3>
-  <dl>
-    <dt><a href="https://sweden-mesh.github.io/firmware/">Firmware page</a></dt>
-    <dd>
-      <p>Start here to flash a repeater. Pick the type of node, the features and the board, and the page gives you one file, how to flash it and the commands to set it up. ESP32 boards can be flashed straight from the page in Chrome or Edge. In Swedish and English.</p>
-      <p class="links"><a href="https://github.com/sweden-mesh/firmware">Repository</a></p>
-    </dd>
-
-    <dt><a href="https://github.com/sweden-mesh/MeshCore-lou">MeshCore-lou</a></dt>
-    <dd>
-      <p>The lou firmware: a fork of MeshCore and of the MeshCore Observer that adds auto-reply (the repeater answers <code>test</code> on its region's test channel, so you can see which repeaters hear you), signed remote control over MQTT and the mesh, and auto-scope. Images for ESP32, nRF52, RP2040 and STM32 boards; every feature is off until you switch it on.</p>
-      <p class="links"><a href="https://github.com/sweden-mesh/MeshCore-lou/releases/latest">Latest release</a></p>
-    </dd>
-
-    <dt><a href="https://github.com/sweden-mesh/MeshCore-observer-gdpr">MeshCore-observer-gdpr</a></dt>
-    <dd>
-      <p>The MeshCore Observer with switches for personal data: message text, positions and other personal data can each be kept out of what the node sends to MQTT, with one main switch over them all. Written to be offered back to the Observer project.</p>
-      <p class="links"><a href="https://github.com/sweden-mesh/MeshCore-observer-gdpr/releases">Releases</a> (beta)</p>
-    </dd>
-
-    <dt><a href="https://github.com/sweden-mesh/openhop_repeater/tree/gdpr">openhop_repeater, branch gdpr</a></dt>
-    <dd>
-      <p>The same personal-data switches for openHop's Python repeater daemon, which runs on a Linux computer with a LoRa radio. A fork of openHop; the change is on the <code>gdpr</code> branch.</p>
-    </dd>
-
-    <dt><a href="https://github.com/the-louie/meshcore-repeater-config-wizard-sweden">Repeater configuration wizard</a></dt>
-    <dd>
-      <p>A one-page guide for a new repeater in Sweden: click its place on the map, type a name, and copy a complete console configuration with the county's regions filled in. In Swedish.</p>
-    </dd>
-  </dl>
-
-  <h3>Remote control and monitoring</h3>
-  <dl>
-    <dt><a href="https://github.com/sweden-mesh/mccontrol">mccontrol</a></dt>
-    <dd>
-      <p>Remote control for your own repeaters on lou firmware. You sign a console command with a key that stays on your machine, and the repeater checks the signature before it runs it. Works over MQTT for repeaters with Wi-Fi and over the radio for those without. This repository explains the whole tool and points to the parts below.</p>
-      <p class="links"><a href="https://mccontrol.meshcoresverige.se/?demo=1">Try the demo</a> (an invented fleet, no key needed)</p>
-    </dd>
-
-    <dt><a href="https://github.com/sweden-mesh/mccontrol-web">mccontrol-web</a></dt>
-    <dd>
-      <p>mccontrol in the browser, with nothing to install: your repeaters on a list and a map, commands and their answers, a history per node. Reaches repeaters without Wi-Fi through your companion radio over USB or Bluetooth.</p>
-      <p class="links"><a href="https://mccontrol.meshcoresverige.se/">mccontrol.meshcoresverige.se</a></p>
-    </dd>
-
-    <dt><a href="https://github.com/sweden-mesh/mccontrol-cli">mccontrol-cli</a></dt>
-    <dd>
-      <p>mccontrol in a terminal, written in Python, for owners who would rather script or keep their key off the browser. It is also the reference implementation of the protocol.</p>
-    </dd>
-
-    <dt><a href="https://github.com/sweden-mesh/mccontrol-bridge">mccontrol-bridge</a></dt>
-    <dd>
-      <p>A small program for your own network that lets the web app reach a Wi-Fi companion radio over TCP. It passes only the few companion commands the web app needs and refuses the rest.</p>
-    </dd>
-
-    <dt><a href="https://github.com/the-louie/meshcore-homeassistant">meshcore-homeassistant</a></dt>
-    <dd>
-      <p>A Home Assistant integration, installed through HACS, that shows the battery, uptime and firmware of your repeaters on lou firmware as sensors, and lets you send commands to the ones with Wi-Fi.</p>
-    </dd>
-  </dl>
-</section>
-
-<section id="apps">
-  <h2>For app users</h2>
-  <dl>
-    <dt><a href="https://github.com/sweden-mesh/stafett">Stafett</a></dt>
-    <dd>
-      <p>A chat app for Android, for people who have just got a MeshCore radio: channels and direct messages, nothing else. It sets the radio up for the country the phone is in, so there are no presets or regions to choose. Free, no account, nothing sent anywhere by the app. A fork of meshcore-open; still in beta.</p>
-      <p class="links"><a href="https://github.com/sweden-mesh/stafett/releases">Beta releases</a></p>
-    </dd>
-
-    <dt><a href="https://github.com/the-louie/MeSTalk">MeSTalk</a></dt>
-    <dd>
-      <p>MeshCore chat for the Atari Mega STE, in the style of an IRC client. It talks to a radio with the stock companion firmware on the serial port, and fits on a floppy at 44 KB.</p>
-      <p class="links"><a href="https://github.com/the-louie/MeSTalk/releases/latest">Version 1.0.0</a></p>
-    </dd>
-  </dl>
-</section>
-
-<section id="websites">
-  <h2>Websites</h2>
-  <dl>
-    <dt><a href="https://github.com/the-louie/meshcoresverige">meshcoresverige</a></dt>
-    <dd>
-      <p>The source of meshcoresverige.se, the national MeshCore site for Sweden: guides, troubleshooting, setup wizards, and a page for every county that has no site of its own. In Swedish, with an English version.</p>
-      <p class="links"><a href="https://meshcoresverige.se/">meshcoresverige.se</a> · <a href="https://meshcoresverige.se/en/">in English</a></p>
-    </dd>
-
-    <dt><a href="https://github.com/the-louie/meshcore-jkp">meshcore-jkp</a></dt>
-    <dd>
-      <p>The regional site for Jönköpings län. Its address now leads to the county's page on meshcoresverige.se; the repository stays as an example of a regional site built on the template below.</p>
-    </dd>
-  </dl>
-</section>
-
-<section id="tools">
-  <h2>For developers</h2>
-  <dl>
-    <dt><a href="https://github.com/sweden-mesh/mccontrol-spec">mccontrol-spec</a></dt>
-    <dd>
-      <p>The mccontrol protocol on paper: the wire format, the command table, what may never be sent remotely, and test vectors that prove an implementation gives byte-identical results. For anyone building compatible firmware, a tool or a command server. No code.</p>
-    </dd>
-
-    <dt><a href="https://github.com/sweden-mesh/meshcore-regional-template">meshcore-regional-template</a></dt>
-    <dd>
-      <p>A Hugo module for regional MeshCore websites. A region keeps only its own settings and pages, and takes the shared guides, troubleshooting and wizards from the template, pinned by tag. meshcoresverige.se is built on it.</p>
-    </dd>
-  </dl>
-</section>
+<section id="owners" class="band b0"><div class="lead"><h2>Repeater owners</h2><p>I run a repeater.</p></div><div class="cards">
+<article class="card first"><h3><a href="https://github.com/sweden-mesh/firmware">Firmware page</a></h3><p class="state">Live</p><p>Start here to flash a repeater. Pick node type, features and board; get one file, how to flash it and the setup commands. ESP32 flashes straight from Chrome or Edge.</p><p class="links"><a href="https://sweden-mesh.github.io/firmware/">Open the firmware page</a> <a href="https://github.com/sweden-mesh/firmware">Source</a></p></article>
+<article class="card"><h3><a href="https://github.com/sweden-mesh/MeshCore-lou">MeshCore-lou</a></h3><p class="state">Stable</p><p>Our firmware: MeshCore and the Observer plus auto-reply on the region&#x27;s test channel, signed remote control over MQTT and the mesh, and auto-scope. Every feature off until you switch it on.</p><p class="links"><a href="https://github.com/sweden-mesh/MeshCore-lou/releases/latest">Latest release</a> <a href="https://github.com/sweden-mesh/MeshCore-lou">Repository</a></p></article>
+<article class="card"><h3><a href="https://github.com/sweden-mesh/MeshCore-observer-gdpr">MeshCore-observer-gdpr</a></h3><p class="state">Beta</p><p>The MeshCore Observer with a switch for each kind of personal data it would send to MQTT, and one main switch.</p><p class="links"><a href="https://github.com/sweden-mesh/MeshCore-observer-gdpr/releases">Releases</a> <a href="https://github.com/sweden-mesh/MeshCore-observer-gdpr">Source</a></p></article>
+<article class="card"><h3><a href="https://github.com/sweden-mesh/openhop_repeater/tree/gdpr">openhop_repeater (gdpr)</a></h3><p class="state">Testing</p><p>The same personal-data switches for openHop&#x27;s Python repeater on a Linux computer with a LoRa radio.</p><p class="links"><a href="https://github.com/sweden-mesh/openhop_repeater/tree/gdpr">Branch gdpr</a></p></article>
+<article class="card"><h3><a href="https://github.com/the-louie/meshcore-repeater-config-wizard-sweden">Repeater configuration wizard</a></h3><p class="state">Live</p><p>Click the place on a map, type a name, copy a complete console setup with the county&#x27;s regions filled in. In Swedish.</p><p class="links"><a href="https://github.com/the-louie/meshcore-repeater-config-wizard-sweden">Repository</a></p></article>
+</div></section>
+<section id="remote" class="band b1"><div class="lead"><h2>Remote control</h2><p>I want to run my repeaters from home.</p></div><div class="cards">
+<article class="card first"><h3><a href="https://github.com/sweden-mesh/mccontrol">mccontrol</a></h3><p class="state">Stable</p><p>Signed console commands for your own lou repeaters. The key stays on your machine; the repeater checks the signature. Over MQTT or over the radio.</p><p class="links"><a href="https://mccontrol.meshcoresverige.se/?demo=1">Try the demo</a> <a href="https://github.com/sweden-mesh/mccontrol">Repository</a></p></article>
+<article class="card"><h3><a href="https://github.com/sweden-mesh/mccontrol-web">mccontrol-web</a></h3><p class="state">Beta</p><p>mccontrol in the browser: your repeaters on a list and a map, commands, answers, history per node.</p><p class="links"><a href="https://mccontrol.meshcoresverige.se/">mccontrol.meshcoresverige.se</a> <a href="https://github.com/sweden-mesh/mccontrol-web">Source</a></p></article>
+<article class="card"><h3><a href="https://github.com/sweden-mesh/mccontrol-cli">mccontrol-cli</a></h3><p class="state">Stable</p><p>mccontrol in a terminal, in Python. The reference implementation.</p><p class="links"><a href="https://github.com/sweden-mesh/mccontrol-cli">Repository</a></p></article>
+<article class="card"><h3><a href="https://github.com/sweden-mesh/mccontrol-bridge">mccontrol-bridge</a></h3><p class="state">Stable</p><p>Lets the web app reach a Wi-Fi companion radio on your own network over TCP.</p><p class="links"><a href="https://github.com/sweden-mesh/mccontrol-bridge">Repository</a></p></article>
+<article class="card"><h3><a href="https://github.com/the-louie/meshcore-homeassistant">meshcore-homeassistant</a></h3><p class="state">Stable</p><p>Battery, uptime and firmware of your lou repeaters as Home Assistant sensors, through HACS.</p><p class="links"><a href="https://github.com/the-louie/meshcore-homeassistant">Repository</a></p></article>
+</div></section>
+<section id="apps" class="band b2"><div class="lead"><h2>Chat apps</h2><p>I want to chat.</p></div><div class="cards">
+<article class="card"><h3><a href="https://github.com/sweden-mesh/stafett">Stafett</a></h3><p class="state">Beta</p><p>A chat app for Android for people new to MeshCore: channels and direct messages. Sets the radio up for your country. Free, no account.</p><p class="links"><a href="https://github.com/sweden-mesh/stafett/releases">Beta releases</a> <a href="https://github.com/sweden-mesh/stafett">Source</a></p></article>
+<article class="card"><h3><a href="https://github.com/the-louie/MeSTalk">MeSTalk</a></h3><p class="state">Stable</p><p>MeshCore chat for the Atari Mega STE, like an IRC client, on a 44 KB floppy.</p><p class="links"><a href="https://github.com/the-louie/MeSTalk/releases/latest">Version 1.0.0</a> <a href="https://github.com/the-louie/MeSTalk">Source</a></p></article>
+</div></section>
+<section id="sites" class="band b3"><div class="lead"><h2>Websites</h2><p>I want the Swedish guides.</p></div><div class="cards">
+<article class="card"><h3><a href="https://github.com/the-louie/meshcoresverige">meshcoresverige</a></h3><p class="state">Live</p><p>The source of meshcoresverige.se: guides, troubleshooting, setup wizards and a page for every county. Swedish and English.</p><p class="links"><a href="https://meshcoresverige.se/">meshcoresverige.se</a> <a href="https://meshcoresverige.se/en/">in English</a> <a href="https://github.com/the-louie/meshcoresverige">Source</a></p></article>
+<article class="card"><h3><a href="https://github.com/the-louie/meshcore-jkp">meshcore-jkp</a></h3><p class="state">Archived</p><p>The old regional site for Jönköpings län, kept as an example of a regional site on the template.</p><p class="links"><a href="https://github.com/the-louie/meshcore-jkp">Repository</a></p></article>
+</div></section>
+<section id="dev" class="band b4"><div class="lead"><h2>Developers</h2><p>I build things.</p></div><div class="cards">
+<article class="card"><h3><a href="https://github.com/sweden-mesh/mccontrol-spec">mccontrol-spec</a></h3><p class="state">Stable</p><p>The mccontrol protocol on paper: wire format, command table, what may never be sent remotely, test vectors. No code.</p><p class="links"><a href="https://github.com/sweden-mesh/mccontrol-spec">Repository</a></p></article>
+<article class="card"><h3><a href="https://github.com/sweden-mesh/meshcore-regional-template">meshcore-regional-template</a></h3><p class="state">Stable</p><p>A Hugo module for regional MeshCore sites. A region keeps its own settings; guides and wizards come from the template, pinned by tag.</p><p class="links"><a href="https://github.com/sweden-mesh/meshcore-regional-template">Repository</a></p></article>
+</div></section>
 </main>
-
-<footer>
-  <p>© 2026 The Louie. Each project has its own licence; see its repository.</p>
-</footer>
+<footer class="foot">© 2026 The Louie. Each project has its own licence; see its repository.</footer>
 </body>
 </html>
